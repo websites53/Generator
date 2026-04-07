@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DEMO FACTORY | Mandic Precision</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0a0c10; color: white; padding: 30px; display: flex; gap: 20px; }
+        .panel { background: #15181f; padding: 25px; border-radius: 15px; border: 1px solid #333; flex: 1; display: flex; flex-direction: column; }
+        .config-panel { max-width: 400px; border-color: #ff2d2d; }
+        h2 { color: #ff2d2d; margin-top: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 2px; }
+        label { font-size: 10px; color: #888; text-transform: uppercase; display: block; margin-top: 12px; }
+        input, textarea { width: 100%; padding: 10px; background: #000; border: 1px solid #333; color: #fff; border-radius: 6px; margin-top: 5px; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        textarea { flex-grow: 1; font-family: monospace; font-size: 12px; resize: none; border-color: #444; }
+        .btn-group { margin-top: 20px; display: flex; gap: 10px; }
+        button { flex: 1; padding: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: 900; transition: 0.2s; }
+        .generate-btn { background: #ff2d2d; color: white; }
+        .copy-btn { background: #333; color: white; }
+        button:hover { opacity: 0.8; transform: translateY(-2px); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .full { grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+    <div class="panel config-panel">
+        <h2>Shop Info</h2>
+        <div class="grid">
+    <div class="full"><label>Shop Name</label><input type="text" id="n" value="Titan Precision"></div>
+    <div class="full"><label>City / Area</label><input type="text" id="c" value="Vršac, Serbia"></div>
+    <div class="full"><label>Address</label><input type="text" id="a" value="Dvorska 12"></div>
+    <div><label>Phone Display</label><input type="text" id="pd" value="+381 60 123"></div>
+    <div><label>Phone Raw</label><input type="text" id="pr" value="38160123"></div>
+    <div class="full"><label>Email</label><input type="text" id="e" value="info@shop.com"></div>
+    <div class="full"><label>Google Maps Embed SRC</label><input type="text" id="m" placeholder="https://www.google.com/maps/embed?pb=..."></div>
+    <div><label>Reviews</label><input type="text" id="r" value="150"></div>
+    <div><label>GPS coordinates</label><input type="text" id="gps" value="45.1122, 21.3033"></div>
+    <div><label>Mon - Fri Hours</label><input type="text" id="hw" value="08:00 - 17:00"></div>
+    <div><label>Saturday Hours</label><input type="text" id="hs" value="09:00 - 14:00"></div>
+    <div class="full"><label>Sunday Status</label><input type="text" id="hn" value="CLOSED"></div>
+    <div class="full">
+    <label>Formspree ID (Email Receiver)</label><input type="text" id="fs" placeholder="xdapwzgz" value="xdapwzgz"></div>
+</div>
+        <div class="btn-group">
+            <button class="generate-btn" onclick="build()">BUILD DEMO</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>1. Paste Master Template Here</h2>
+        <textarea id="masterInput" placeholder="Paste your HTML code with {{TAGS}} here..."></textarea>
+        
+        <h2 style="margin-top:20px;">2. Final Output Code</h2>
+        <textarea id="outputCode" readonly></textarea>
+        
+        <div class="btn-group">
+            <button class="copy-btn" onclick="copy()">COPY OUTPUT TO CLIPBOARD</button>
+        </div>
+    </div>
+
+    <script>
+        function build() {
+            const master = document.getElementById('masterInput').value;
+            if(!master) { alert("Paste your template first!"); return; }
+
+            const replacements = {
+    "{{SHOP_NAME}}": document.getElementById('n').value,
+    "{{CITY}}": document.getElementById('c').value,
+    "{{ADDRESS}}": document.getElementById('a').value,
+    "{{PHONE_DISPLAY}}": document.getElementById('pd').value,
+    "{{PHONE_RAW}}": document.getElementById('pr').value,
+    "{{EMAIL}}": document.getElementById('e').value,
+    "{{REVIEWS}}": document.getElementById('r').value,
+    "{{HOURS_WEEK}}": document.getElementById('hw').value, // Mon-Fri
+    "{{HOURS_SAT}}": document.getElementById('hs').value,  // Sat
+    "{{HOURS_SUN}}": document.getElementById('hn').value,  // Sun
+    "{{MAPS_URL}}": document.getElementById('m').value,
+    "{{COORDINATES}}": document.getElementById('gps').value,
+    "{{FORMSPREE_ID}}": document.getElementById('fs').value
+};
+
+            let final = master;
+            for (const [tag, val] of Object.entries(replacements)) {
+                const regex = new RegExp(tag, 'g');
+                final = final.replace(regex, val);
+            }
+
+            document.getElementById('outputCode').value = final;
+        }
+
+        function copy() {
+            const area = document.getElementById("outputCode");
+            area.select();
+            document.execCommand("copy");
+            alert("Ready to deploy!");
+        }
+    </script>
+</body>
+</html>
